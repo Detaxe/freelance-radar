@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T17:55:59Z",
+  "title": "Design System: Freelance Radar",
+  "extensions": {
+    "colorMeta": {
+      "canvas": { "role": "neutral", "displayName": "Cool graphite", "canonical": "#121416" },
+      "rail": { "role": "neutral", "displayName": "Warm graphite", "canonical": "#1c1915" },
+      "surface": { "role": "neutral", "displayName": "Desk surface", "canonical": "#1a1e23" },
+      "ink": { "role": "neutral", "displayName": "Warm paper", "canonical": "#f3efe6" },
+      "stone-text": { "role": "neutral", "displayName": "Stone text", "canonical": "#c9c3b4" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#746f64" },
+      "field-line": { "role": "neutral", "displayName": "Field edge", "canonical": "#8d877a" },
+      "stone": { "role": "primary", "displayName": "Stone", "canonical": "#e6d7b8" },
+      "stone-ink": { "role": "primary", "displayName": "Stone ink", "canonical": "#241c12" },
+      "sage": { "role": "secondary", "displayName": "Score sage", "canonical": "#d5e2cc" },
+      "clay": { "role": "tertiary", "displayName": "Clay", "canonical": "#f0cfc6" },
+      "steel": { "role": "secondary", "displayName": "Steel link", "canonical": "#d5e1ea" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Page title." },
+      "title": { "displayName": "Title", "purpose": "Panel titles and order links." },
+      "body": { "displayName": "Body", "purpose": "Descriptions and form values." },
+      "label": { "displayName": "Label", "purpose": "Meta, hints, and column headers." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "relevance-grow",
+        "value": "transform scaleX 420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The relevance bar grows once. Removed when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      { "name": "rows", "value": "800px" },
+      { "name": "rail", "value": "960px" },
+      { "name": "desk", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled action.",
+      "html": "<button class=\"ds-btn-primary\">Сохранить</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: 2px; background: #e6d7b8; color: #241c12; font: 600 1rem/1.25 'Source Sans 3', sans-serif; cursor: pointer; } .ds-btn-primary:hover { background: #d9c7a4; } .ds-btn-primary:focus-visible { outline: 2px solid #e6d7b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A canvas field with a field-line border.",
+      "html": "<input class=\"ds-input\" value=\"OpenCart\" />",
+      "css": ".ds-input { width: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 12px; border: 1px solid #8d877a; border-radius: 2px; background: #121416; color: #f3efe6; font: 400 1rem/1.4 'Source Sans 3', sans-serif; } .ds-input:focus-visible { outline: 2px solid #e6d7b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Order panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A flat list surface.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-h\"><h2>Новые заказы</h2><span>4</span></header><p class=\"ds-row\">Интернет-магазин запчастей на OpenCart</p></section>",
+      "css": ".ds-panel { background: #1a1e23; color: #f3efe6; border: 1px solid #746f64; font-family: 'Source Sans 3', sans-serif; } .ds-panel-h, .ds-row { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 12px 16px; border-bottom: 1px solid #746f64; } .ds-panel h2 { margin: 0; font-size: 1rem; font-weight: 600; } .ds-row { color: #d5e1ea; font-weight: 600; }"
+    },
+    {
+      "name": "Relevance",
+      "kind": "custom",
+      "description": "Score bar and number.",
+      "html": "<p class=\"ds-score\"><span class=\"ds-track\"><span class=\"ds-fill\"></span></span><span>92</span></p>",
+      "css": ".ds-score { display: flex; align-items: center; gap: 8px; margin: 0; color: #f3efe6; font: 600 1rem/1.4 'Source Sans 3', sans-serif; font-variant-numeric: tabular-nums; } .ds-track { display: block; width: 4.5rem; height: 4px; background: #746f64; } .ds-fill { display: block; width: 92%; height: 100%; background: #d5e2cc; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Graphite Desk",
+    "overview": "A dark desk for reading orders. Cool canvas, warmer rail, flat panels, one stone action, and a sage score bar.",
+    "keyCharacteristics": [
+      "Dark only",
+      "Source Sans 3 at 400 and 600",
+      "2px corners",
+      "No shadow",
+      "Data origin is always visible"
+    ],
+    "rules": [
+      {
+        "name": "The One Fill Rule",
+        "body": "Stone is the only filled control.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weight Rule",
+        "body": "Use Source Sans 3 at 400 and 600 only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "body": "Depth is tone and a 1px hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the data origin visible.",
+      "Do show times in Europe/Moscow with the МСК label."
+    ],
+    "donts": [
+      "Don't add a light theme by inverting these colors.",
+      "Don't show a successful save when the database write did not happen.",
+      "Don't substitute demonstration data when a configured database fails."
+    ]
+  }
+}
